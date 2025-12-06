@@ -1,0 +1,22 @@
+import random
+
+nodes = ['A', 'B', 'C', 'D', 'E']
+edges = [('A', 'B'), ('B', 'C'), ('C', 'D'), ('D', 'E'), ('E', 'A')]
+
+def random_walk(nodes, edges):
+    current_node = random.choice(nodes)
+    path = [current_node]
+
+    while len(path) < 10:
+        possible_edges = [edge for edge in edges if edge[0] == current_node]
+        if len(possible_edges) == 0:
+            break
+
+        next_edge = random.choice(possible_edges)
+        current_node = next_edge[1]
+        path.append(current_node)
+
+    return path
+
+result = random_walk(nodes, edges)
+print(result)
